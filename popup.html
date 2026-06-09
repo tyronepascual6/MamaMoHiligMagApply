@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MamaMoHiligMagApply</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { width: 380px; background: #f9f9f9; color: #1a1c1c; padding: 16px; }
+    .header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .header-icon { width: 32px; height: 32px; background: #000; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    h1 { font-size: 18px; font-weight: 700; color: #000; letter-spacing: -0.01em; }
+    .subtitle { font-size: 11px; color: #5e5e5e; margin-bottom: 16px; margin-left: 40px; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 16px; background: #eeeeee; padding: 4px; border-radius: 8px; }
+    .tab-btn { flex: 1; padding: 7px 4px; background: transparent; border: none; border-radius: 6px; color: #5e5e5e; font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .tab-btn.active { background: #fff; color: #000; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-label { font-size: 11px; color: #5e5e5e; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin: 12px 0 6px; }
+    input, textarea { width: 100%; background: #fff; border: 1px solid #e2e2e2; border-radius: 6px; color: #1a1c1c; padding: 8px 10px; font-size: 13px; font-family: 'Inter', sans-serif; margin-bottom: 8px; outline: none; transition: border 0.2s; }
+    input:focus, textarea:focus { border-color: #000; box-shadow: 0 0 0 2px rgba(0,0,0,0.06); }
+    input::placeholder, textarea::placeholder { color: #b0b0b0; }
+    textarea { resize: vertical; min-height: 70px; }
+    .api-key-wrap { position: relative; }
+    .api-key-wrap input { padding-right: 36px; font-family: monospace; font-size: 11px; }
+    .toggle-key { position: absolute; right: 8px; top: 50%; transform: translateY(-60%); background: none; border: none; color: #888; cursor: pointer; font-size: 14px; }
+    .upload-area { border: 2px dashed #e2e2e2; border-radius: 8px; padding: 20px; text-align: center; cursor: pointer; transition: border 0.2s; margin-bottom: 8px; background: #fff; }
+    .upload-area:hover { border-color: #000; }
+    .upload-area.has-file { border-color: #000; border-style: solid; }
+    .upload-icon { font-size: 28px; margin-bottom: 6px; }
+    .upload-area strong { font-size: 13px; }
+    .upload-area p { font-size: 11px; color: #888; margin-top: 4px; }
+    #cvFileName { font-size: 12px; color: #000; font-weight: 500; min-height: 16px; margin-bottom: 6px; }
+    .ai-loading { display: none; text-align: center; padding: 10px; font-size: 12px; color: #5e5e5e; }
+    .ai-loading.active { display: block; }
+    .review-section { display: none; }
+    .review-section.active { display: block; }
+    .review-header { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; }
+    .review-header span { font-size: 11px; color: #5e5e5e; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .review-header small { font-size: 10px; color: #b0b0b0; }
+    .name-row { display: flex; gap: 6px; }
+    .name-row input { flex: 1; }
+    .info-card { background: #fff; border: 1px solid #e2e2e2; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+    .info-card p { font-size: 12px; color: #5e5e5e; line-height: 1.5; }
+    .tip { background: #f3f3f3; border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; font-size: 11px; color: #5e5e5e; line-height: 1.6; }
+    .tip strong { color: #000; }
+    .divider { height: 1px; background: #e2e2e2; margin: 14px 0; }
+    .btn-primary { width: 100%; padding: 10px; background: #000; color: #fff; font-weight: 600; font-size: 13px; font-family: 'Inter', sans-serif; border: none; border-radius: 8px; cursor: pointer; margin-top: 8px; transition: background 0.2s, transform 0.1s; }
+    .btn-primary:hover { background: #1a1a1a; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+    .btn-outline { width: 100%; padding: 10px; background: #fff; color: #000; font-weight: 600; font-size: 13px; font-family: 'Inter', sans-serif; border: 1px solid #e2e2e2; border-radius: 8px; cursor: pointer; margin-top: 8px; transition: all 0.2s, transform 0.1s; }
+    .btn-outline:hover { border-color: #000; }
+    .btn-outline:active { transform: scale(0.98); }
+    .custom-field-row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .custom-field-row input { margin-bottom: 0; }
+    .custom-field-row input:first-child { flex: 1; }
+    .custom-field-row input:nth-child(2) { flex: 1.5; }
+    .btn-delete { background: none; border: 1px solid #e2e2e2; border-radius: 6px; color: #ba1a1a; font-size: 14px; padding: 6px 8px; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+    .btn-delete:hover { background: #fff0f0; border-color: #ba1a1a; }
+    .custom-empty { font-size: 12px; color: #b0b0b0; text-align: center; padding: 16px 0; }
+    #status { font-size: 12px; text-align: center; margin-top: 10px; min-height: 16px; color: #000; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-icon">💼</div>
+    <h1>MamaMoHiligMagApply</h1>
+  </div>
+  <p class="subtitle">Your job application auto-filler</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="cv">CV</button>
+    <button class="tab-btn" data-tab="custom">Custom</button>
+    <button class="tab-btn" data-tab="apply">Apply</button>
+  </div>
+
+  <!-- TAB: CV -->
+  <div class="tab-panel active" id="tab-cv">
+    <div class="section-label">Groq API Key</div>
+    <div class="api-key-wrap">
+      <input type="password" id="apiKey" placeholder="gsk_..." />
+      <button class="toggle-key" id="toggleKey">👁</button>
+    </div>
+    <button class="btn-outline" id="saveApiKey">Save API Key</button>
+
+    <div class="divider"></div>
+
+    <div class="section-label">Upload Your CV</div>
+    <div class="tip">
+      <strong>How to get .txt:</strong> Open CV in Word or Google Docs →
+      File → Download → Plain Text (.txt)
+    </div>
+    <div class="upload-area" id="uploadArea">
+      <div class="upload-icon">📄</div>
+      <strong>Click to upload your CV</strong>
+      <p>Plain text (.txt) format only</p>
+      <input type="file" id="cvFile" accept=".txt" style="display:none" />
+    </div>
+    <div id="cvFileName"></div>
+
+    <button class="btn-primary" id="extractBtn" disabled>Extract Info with AI</button>
+    <div class="ai-loading" id="aiLoading">⏳ Reading your CV, please wait...</div>
+
+    <!-- Review section -->
+    <div class="review-section" id="reviewSection">
+      <div class="review-header">
+        <span>Review Extracted Info</span>
+        <small>Edit if needed, then save</small>
+      </div>
+
+      <div class="section-label">Full Name</div>
+      <input type="text" id="r_fullName" placeholder="Full Name (e.g. Tyrone C. Pascual)" />
+
+      <div class="section-label">Name Parts (for split fields)</div>
+      <div class="name-row">
+        <input type="text" id="r_firstName"  placeholder="First" />
+        <input type="text" id="r_middleName" placeholder="Middle" />
+        <input type="text" id="r_lastName"   placeholder="Last" />
+      </div>
+
+      <div class="section-label">Contact</div>
+      <input type="email" id="r_email"     placeholder="Email Address" />
+      <input type="tel"   id="r_phone"     placeholder="Phone Number" />
+      <input type="text"  id="r_location"  placeholder="Location" />
+      <input type="url"   id="r_linkedin"  placeholder="LinkedIn URL" />
+      <input type="url"   id="r_portfolio" placeholder="Portfolio / GitHub URL" />
+
+      <div class="section-label">Professional</div>
+      <textarea           id="r_summary"        placeholder="Professional Summary"></textarea>
+      <input type="text"  id="r_skills"         placeholder="Skills (comma-separated)" />
+      <textarea           id="r_experience"     placeholder="Work Experience"></textarea>
+
+      <div class="section-label">Education</div>
+      <input type="text"  id="r_school"         placeholder="School / University" />
+      <input type="text"  id="r_degree"         placeholder="Degree & Course" />
+      <input type="text"  id="r_gradYear"       placeholder="Year Graduated" />
+
+      <div class="section-label">Job Preferences</div>
+      <input type="text"  id="r_targetRole"     placeholder="Target Role" />
+      <input type="text"  id="r_salaryExpected" placeholder="Expected Salary" />
+
+      <button class="btn-primary" id="saveProfile">Save Profile</button>
+    </div>
+
+    <div id="status"></div>
+  </div>
+
+  <!-- TAB: Custom Fields -->
+  <div class="tab-panel" id="tab-custom">
+    <div class="section-label">Custom Fields</div>
+    <div class="info-card" style="margin-bottom:12px;">
+      <p>Add any extra fields you want auto-filled. The label is used to match inputs on job sites. Example: label <strong>Nationality</strong>, value <strong>Filipino</strong>.</p>
+    </div>
+    <div id="customFieldsList"></div>
+    <button class="btn-outline" id="addCustomField" style="margin-top:4px;">+ Add Field</button>
+    <button class="btn-primary" id="saveCustomFields">Save Custom Fields</button>
+    <div id="status"></div>
+  </div>
+
+  <!-- TAB: Apply -->
+  <div class="tab-panel" id="tab-apply">
+    <div class="section-label">Auto-Fill Current Page</div>
+    <div class="info-card">
+      <p>Navigate to a job application page, then click below. The extension will intelligently fill fields using your saved CV profile. Ambiguous fields are resolved by AI.</p>
+    </div>
+    <button class="btn-primary" id="triggerFill">Auto-Fill This Page</button>
+    <div id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "MamaMoHiligMagApply - Job Application Filler",
+  "version": "1.0",
+  "description": "Automatically fills job application forms using your saved profile.",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "https://*.jobstreet.com.ph/*",
+    "https://*.indeed.com/*",
+    "https://*.kalibrr.com/*",
+    "https://docs.google.com/*",
+    "https://api.groq.com/*"
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/*",
+        "https://*.jobstreet.com.ph/*",
+        "https://*.indeed.com/*",
+        "https://*.kalibrr.com/*",
+        "https://docs.google.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "icons": {
+    "48": "icons/icon48.png"
+  }
+}
